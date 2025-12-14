@@ -1,0 +1,2231 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <title>귀여운 케이스 대시보드 v21</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: "Pretendard", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    body {
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(135deg, #f3f4ff, #ffe8f5);
+      color: #111827;
+      display: flex;
+      justify-content: center;
+    }
+    h1, h2, h3 { margin: 0; }
+
+    .app {
+      max-width: 1200px;
+      width: 100%;
+      margin: 24px auto;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      gap: 8px;
+    }
+    .header-left {
+      display:flex;
+      align-items:center;
+      gap:8px;
+      justify-content:flex-start;
+    }
+    .header-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.9);
+      box-shadow: 0 6px 16px rgba(0,0,0,0.06);
+    }
+    .header-title span.icon { font-size: 28px; }
+    .header-title h1 { color: #111827; }
+
+    .header-help-btn {
+      display:inline-flex;
+      align-items:center;
+      gap:6px;
+      padding:6px 10px;
+      border-radius:999px;
+      border:1px solid #e5e7eb;
+      background:#ffffff;
+      font-size:11px;
+      color:#4b5563;
+      cursor:pointer;
+      box-shadow:0 3px 8px rgba(148,163,184,0.3);
+    }
+    .header-help-btn span.icon {
+      font-size:15px;
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: 18px;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.12);
+      padding: 16px 18px;
+      margin-bottom: 16px;
+      border: 1px solid #e5e7eb;
+      color: #111827;
+    }
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .card-header h2 {
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: #111827;
+    }
+    .card-header h2 span.icon { font-size: 18px; }
+    .chip {
+      font-size: 10px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: #eef2ff;
+      color: #3730a3;
+      border: 1px solid #c7d2fe;
+      font-weight: 600;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px 14px;
+    }
+    @media (max-width: 900px) {
+      .form-grid { grid-template-columns: 1fr; }
+      .header { flex-direction: column; align-items: stretch; gap: 8px; }
+      .header-left { justify-content:center; }
+      .header-help-btn { align-self:center; }
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 12px;
+    }
+    .form-group label {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-weight: 600;
+      color: #111827;
+    }
+    .form-group label .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #6366f1;
+    }
+    .text-input, .select-input, textarea {
+      border-radius: 10px;
+      border: 1px solid #d1d5db;
+      padding: 8px 10px;
+      font-size: 12px;
+      outline: none;
+      background: #f9fafb;
+      color: #111827;
+    }
+    .text-input:focus, .select-input:focus, textarea:focus {
+      border-color: #6366f1;
+      box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.15);
+      background: #ffffff;
+    }
+    .text-input::placeholder, textarea::placeholder { color: #9ca3af; }
+    textarea { resize: vertical; }
+    .row-span-2 { grid-row: span 2; }
+
+    .time-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border-radius: 999px;
+      border: 1px solid #d1d5db;
+      background: #f9fafb;
+      padding: 6px 10px;
+      font-size: 12px;
+      cursor: pointer;
+      color: #111827;
+    }
+    .time-chip span.time {
+      font-weight: 600;
+      color: #4f46e5;
+    }
+    .time-chip span.badge {
+      font-size: 10px;
+      background: #e5e7eb;
+      border-radius: 999px;
+      padding: 2px 6px;
+      color: #4b5563;
+    }
+
+    /* 날짜 + 시간 귀여운 UI */
+    .date-time-row {
+      display:flex;
+      gap:6px;
+      align-items:center;
+    }
+    .date-pill {
+      border-radius: 999px;
+      border: 1px dashed #c7d2fe;
+      background:#eef2ff;
+      padding:4px 8px;
+      font-size:11px;
+      display:flex;
+      align-items:center;
+      gap:4px;
+      cursor:pointer;
+      color:#4f46e5;
+    }
+    .date-pill span.icon {
+      font-size:14px;
+    }
+    .date-input {
+      border-radius:10px;
+      border:1px solid #d1d5db;
+      padding:4px 8px;
+      font-size:11px;
+      background:#f9fafb;
+      color:#111827;
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: #111827;
+    }
+    .toggle-label-text {
+      font-size: 12px;
+      color: #111827;
+      font-weight: 500;
+    }
+    .toggle {
+      position: relative;
+      width: 44px;
+      height: 22px;
+      border-radius: 999px;
+      background: #e5e7eb;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .toggle::before {
+      content: "";
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #ffffff;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+      transition: transform 0.2s;
+    }
+    .toggle.on { background: #22c55e; }
+    .toggle.on::before { transform: translateX(20px); }
+
+    .emotion-trigger-row {
+      margin-top: 8px;
+      display: flex;
+      justify-content: flex-start;
+    }
+
+    /* 오늘의 모험 기록 (기존 유지) */
+    .top-stats-card { margin-bottom: 16px; position: relative; overflow: visible; }
+    .bottom-stats-title-row { display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:4px; }
+    .bottom-stats-title { font-size: 13px; font-weight: 700; display: flex; align-items: center; gap: 4px; color: #111827; padding-bottom: 4px; border-bottom: 1px solid #e5e7eb; }
+    .bottom-stats-title .icon { font-size: 16px; }
+    .bottom-stats-subtitle { font-size: 11px; color: #6b7280; margin-bottom: 8px; display: flex; align-items: center; gap: 4px; flex-wrap: wrap; white-space: normal; }
+    .bottom-stats-subtitle span.badge { font-size: 10px; padding: 2px 8px; border-radius: 999px; background: #eef2ff; color: #4f46e5; border: 1px solid #c7d2fe; }
+    .bottom-stats-grid { display: flex; flex-wrap: wrap; gap: 8px; overflow-x: auto; padding-top: 2px; }
+    .bottom-stat-card { flex: 1; min-width: 150px; min-height: 90px; background: #ffffff; border-radius: 16px; border: 1px solid #e5e7eb; padding: 8px 10px 6px; font-size: 11px; position: relative; overflow: hidden; color: #111827; display: flex; flex-direction: column; justify-content: center; transition: transform .12s ease, box-shadow .12s ease, background .12s ease, border-color .12s ease; white-space: normal; }
+    .bottom-stat-card:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(15,23,42,0.16); background: #f9fafb; }
+    .bottom-stat-card::after { content: ""; position: absolute; right: 6px; bottom: 4px; width: 14px; height: 14px; border-radius: 999px; border: 1px dashed #e5e7eb; opacity: 0.8; }
+    .bottom-stat-card.main-spd { min-width: 190px; min-height: 100px; background: radial-gradient(circle at top left, #fee2f2, #eef2ff); border-radius: 20px; padding: 10px 12px 8px; }
+    .bottom-stat-card.main-spd::before { content: "🐳"; position: absolute; right: 12px; top: 8px; font-size: 22px; opacity: 0.45; }
+    .bottom-stat-card.main-spd::after { display: none; }
+    .bottom-stat-label { font-size: 10px; color: #111827; display: flex; align-items: center; gap: 4px; font-weight: 600; margin-bottom: 2px; white-space: normal; }
+    .bottom-stat-value-row { display: flex; align-items: center; gap: 8px; margin-bottom: 2px; }
+    .bottom-stat-value { font-size: 18px; font-weight: 800; color: #1f2937; line-height: 1.1; }
+    .bottom-stat-unit { font-size: 11px; color: #6b7280; font-weight: 500; }
+    .bottom-stat-sub { font-size: 9px; color: #4b5563; display: flex; align-items: center; flex-wrap: wrap; gap: 2px; white-space: normal; }
+    .target-input { width: 50px; font-size: 9px; padding: 2px 4px; border-radius: 6px; border: 1px solid #d1d5db; margin: 0 2px; background: #ffffff; }
+    .stat-progress { width: 100%; height: 3px; border-radius: 999px; background: #e5e7eb; overflow: hidden; margin-bottom: 4px; margin-top: 2px; }
+    .stat-progress-inner { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #6366f1, #f472b6); width: 0%; transition: width .2s ease; }
+    .stat-chip { display: inline-flex; align-items: center; padding: 2px 6px; border-radius: 999px; font-size: 9px; border: 1px solid #e5e7eb; background: #f9fafb; color: #4b5563; gap: 3px; margin-left: 2px; }
+    .stat-chip.good { border-color:#bbf7d0; background:#ecfdf3; color:#15803d; }
+    .stat-chip.warning { border-color:#fed7aa; background:#fffbeb; color:#9a3412; }
+
+    .bottom-stat-card.pending-card::before { content:"⏳"; position:absolute; right:10px; top:8px; opacity:0.35; font-size:18px; }
+    .bottom-stat-card.handoff-card::before { content:"📦"; position:absolute; right:10px; top:8px; opacity:0.35; font-size:18px; }
+    .bottom-stat-card.tp-card::before { content:"🏆"; position:absolute; right:10px; top:8px; opacity:0.35; font-size:18px; }
+    .bottom-stat-card.reopen-card::before { content:"🔁"; position:absolute; right:10px; top:8px; opacity:0.35; font-size:16px; }
+
+    .bottom-stat-card.main-spd.completed {
+      border-color: #facc15;
+      box-shadow: 0 0 0 2px rgba(250,204,21,0.4);
+    }
+
+    /* SOP 알람 인디케이터 */
+    .alarm-banner {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: #fef3c7;
+      border: 1px solid #facc15;
+      font-size: 11px;
+      color: #92400e;
+    }
+    .alarm-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: #f97316;
+      box-shadow: 0 0 0 4px rgba(249,115,22,0.25);
+      animation: ping 1s infinite;
+    }
+    @keyframes ping {
+      0% { transform: scale(1); opacity: 1; }
+      70% { transform: scale(1.6); opacity: 0; }
+      100% { transform: scale(1.6); opacity: 0; }
+    }
+
+    .alarm-toggle-pill {
+      display:inline-flex;
+      align-items:center;
+      gap:4px;
+      padding:4px 8px;
+      border-radius:999px;
+      border:1px solid #facc15;
+      background:#fffbeb;
+      font-size:11px;
+      color:#92400e;
+      cursor:pointer;
+    }
+    .alarm-toggle-pill span.icon {
+      font-size:13px;
+    }
+    .alarm-toggle-pill.off {
+      border-color:#e5e7eb;
+      background:#f9fafb;
+      color:#9ca3af;
+    }
+
+    /* 저장된 케이스 가로 리스트 */
+    .saved-cases-card { margin-top: 8px; }
+    .saved-list-horizontal {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+    }
+    .saved-item-wide {
+      min-width: 320px;
+      max-width: 460px;
+      border-radius: 16px;
+      border: 1px solid #e5e7eb;
+      padding: 10px 11px;
+      background: linear-gradient(135deg,#fef3c7,#e0f2fe);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      cursor: pointer;
+      transition: background 0.12s, box-shadow 0.12s, transform 0.12s, border-color 0.12s;
+      position:relative;
+      overflow:hidden;
+    }
+    .saved-item-wide::before {
+      content:"📒";
+      position:absolute;
+      right:10px;
+      bottom:6px;
+      font-size:18px;
+      opacity:0.2;
+    }
+    .saved-item-wide.overdue {
+      border-color: #f97316;
+      box-shadow: 0 0 0 2px rgba(249, 115, 22, 0.35);
+      background: linear-gradient(135deg,#fee2e2,#fef3c7);
+    }
+    .saved-item-wide:hover {
+      background: linear-gradient(135deg,#e0f2fe,#fef9c3);
+      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.18);
+      transform: translateY(-2px);
+    }
+    .saved-item-main {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      align-items: flex-start;
+    }
+    .saved-item-title {
+      font-weight: 800;
+      font-size: 11px;
+      color: #111827;
+      display:flex;
+      gap:4px;
+      align-items:center;
+    }
+    .saved-item-title span.case-pill {
+      font-size:10px;
+      border-radius:999px;
+      padding:2px 6px;
+      background:#ffffffaa;
+      border:1px solid #e5e7eb;
+    }
+    .saved-item-meta {
+      font-size: 10px;
+      color: #4b5563;
+      white-space: nowrap;
+    }
+    .saved-item-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+    .saved-item-tag {
+      font-size: 10px;
+      border-radius: 999px;
+      padding: 2px 6px;
+      background: #ffffff;
+      border: 1px solid #e5e7eb;
+      white-space: nowrap;
+      color: #4b5563;
+    }
+    .saved-item-memo {
+      font-size: 10px;
+      color: #6b7280;
+      padding-top: 2px;
+      border-top: 1px dashed #e5e7eb;
+      max-height: 3.2em;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: pre-line;
+    }
+    .saved-item-actions {
+      display: flex;
+      gap: 4px;
+      margin-top: 4px;
+    }
+
+    /* 감정 모달 */
+    .emotion-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15,23,42,0.4);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 55;
+    }
+    .emotion-modal {
+      background: #f9fafb;
+      border-radius: 24px;
+      max-width: 800px;
+      width: 95%;
+      padding: 20px 22px 22px;
+      box-shadow: 0 18px 40px rgba(15,23,42,0.5);
+      border: 1px solid #e5e7eb;
+      color: #111827;
+    }
+    .emotion-modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .emotion-modal-header h2 {
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: #111827;
+    }
+    .emotion-modal-close {
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      font-size: 18px;
+      color: #6b7280;
+    }
+    .emotion-modal-body {
+      font-size: 12px;
+      max-height: 70vh;
+      overflow-y: auto;
+      color: #111827;
+    }
+    .emotion-bar-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 6px 0 10px;
+    }
+    .emotion-bar-label {
+      font-size: 11px;
+      color: #4b5563;
+    }
+    .emotion-bar-track {
+      flex: 1;
+      height: 12px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #fecaca, #fcd34d, #bef264, #93c5fd, #e9d5ff);
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .emotion-bar-thumb {
+      position: absolute;
+      top: -4px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #ffffff;
+      box-shadow: 0 4px 10px rgba(15,23,42,0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .emotion-roles {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 8px;
+    }
+    @media (min-width: 900px) {
+      .emotion-roles { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+    .emotion-role-card {
+      background: #ffffff;
+      border-radius: 14px;
+      border: 1px solid #e5e7eb;
+      padding: 8px;
+      font-size: 11px;
+      position: relative;
+      overflow: hidden;
+      color: #111827;
+    }
+    .emotion-role-title {
+      font-weight: 700;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: #111827;
+    }
+    .emotion-sticker-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+    .emotion-sticker {
+      border-radius: 12px;
+      border: 1px solid #e5e7eb;
+      padding: 3px 6px;
+      font-size: 11px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: #f9fafb;
+      cursor: pointer;
+      transition: all 0.08s ease;
+      color: #111827;
+    }
+    .emotion-sticker span.emo { font-size: 14px; }
+    .emotion-sticker.selected {
+      background: #eef2ff;
+      border-color: #6366f1;
+      box-shadow: 0 2px 6px rgba(79, 70, 229, 0.35);
+    }
+    .emotion-role-card::after {
+      content: "★";
+      position: absolute;
+      right: -4px;
+      bottom: -4px;
+      font-size: 16px;
+      color: #e5e7eb;
+      transform: rotate(-15deg);
+    }
+
+    .btn {
+      border: none;
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 12px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: linear-gradient(135deg, #6366f1, #a855f7);
+      color: #ffffff;
+      box-shadow: 0 6px 12px rgba(79, 70, 229, 0.35);
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+    }
+    .btn:hover {
+      filter: brightness(1.05);
+      transform: translateY(-1px);
+      box-shadow: 0 8px 14px rgba(79, 70, 229, 0.45);
+    }
+    .btn-secondary {
+      border-radius: 999px;
+      border: 1px solid #c7d2fe;
+      background: #eef2ff;
+      padding: 4px 10px;
+      font-size: 11px;
+      cursor: pointer;
+      color: #3730a3;
+      font-weight: 500;
+    }
+    .btn-secondary:hover { background: #e0e7ff; }
+
+    .btn-ghost {
+      background: #ffffff;
+      border: 1px solid #e5e7eb;
+      color: #4b5563;
+      border-radius: 999px;
+      padding: 6px 10px;
+      font-size: 11px;
+      cursor: pointer;
+    }
+    .btn-icon {
+      border: none;
+      border-radius: 999px;
+      padding: 3px 6px;
+      font-size: 10px;
+      cursor: pointer;
+      background: #e5e7eb;
+      color: #374151;
+    }
+    .btn-icon.danger {
+      background: #fecaca;
+      color: #7f1d1d;
+    }
+
+    .time-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 60;
+      background: rgba(15,23,42,0.45);
+    }
+    .time-modal {
+      background: #f9fafb;
+      border-radius: 20px;
+      padding: 14px 16px 16px;
+      max-width: 320px;
+      width: 90%;
+      border: 1px solid #e5e7eb;
+      box-shadow: 0 16px 35px rgba(15,23,42,0.5);
+      color: #111827;
+    }
+    .time-modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #111827;
+    }
+    .time-wheel-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      margin: 8px 0 12px;
+    }
+    .time-select {
+      border-radius: 12px;
+      border: 1px solid #d1d5db;
+      padding: 6px 8px;
+      background: #ffffff;
+      font-size: 13px;
+      outline: none;
+      color: #111827;
+    }
+    .time-dots {
+      font-size: 16px;
+      color: #4f46e5;
+    }
+    .time-modal-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      color: #4b5563;
+    }
+    .time-modal-footer button {
+      border-radius: 999px;
+      border: none;
+      padding: 6px 10px;
+      font-size: 11px;
+      cursor: pointer;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #6366f1, #a855f7);
+      color: #ffffff;
+      box-shadow: 0 4px 10px rgba(79, 70, 229, 0.35);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 80px;
+      right: 24px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: #fef3c7;
+      border: 1px solid #facc15;
+      font-size: 12px;
+      color: #92400e;
+      box-shadow: 0 4px 12px rgba(15,23,42,0.25);
+      display: none;
+      z-index: 70;
+    }
+
+    /* 상단 설명 모달 */
+    .info-modal-backdrop {
+      position:fixed;
+      inset:0;
+      background:rgba(15,23,42,0.45);
+      display:none;
+      align-items:center;
+      justify-content:center;
+      z-index:80;
+    }
+    .info-modal {
+      max-width:520px;
+      width:90%;
+      background:#fef9ff;
+      border-radius:24px;
+      padding:18px 20px 20px;
+      border:1px solid #f9a8d4;
+      box-shadow:0 18px 40px rgba(15,23,42,0.5);
+      color:#111827;
+      position:relative;
+    }
+    .info-modal-header {
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      margin-bottom:8px;
+    }
+    .info-modal-title {
+      display:flex;
+      align-items:center;
+      gap:8px;
+      font-size:15px;
+      font-weight:700;
+    }
+    .info-modal-title .icon {
+      font-size:20px;
+    }
+    .info-modal-close {
+      border:none;
+      background:transparent;
+      cursor:pointer;
+      font-size:18px;
+      color:#6b7280;
+    }
+    .info-modal-body {
+      font-size:12px;
+      color:#374151;
+      display:flex;
+      flex-direction:column;
+      gap:8px;
+    }
+    .info-section {
+      background:#ffffff;
+      border-radius:16px;
+      padding:8px 10px;
+      border:1px solid #fce7f3;
+    }
+    .info-section-title {
+      font-size:12px;
+      font-weight:700;
+      margin-bottom:4px;
+      display:flex;
+      align-items:center;
+      gap:4px;
+    }
+    .info-list {
+      padding-left:14px;
+      margin:0;
+    }
+    .info-list li {
+      font-size:12px;
+      margin-bottom:3px;
+    }
+    .info-highlight {
+      font-weight:600;
+      color:#4f46e5;
+    }
+
+    /* 감정 버튼 강조 */
+    .emotion-main-trigger {
+      display:inline-flex;
+      align-items:center;
+      gap:6px;
+      padding:8px 14px;
+      border-radius:999px;
+      border:2px solid #c7d2fe;
+      background:#f5f3ff;
+      font-size:12px;
+      font-weight:700;
+      color:#4f46e5;
+      cursor:pointer;
+      box-shadow:0 4px 10px rgba(79,70,229,0.25);
+    }
+    .emotion-main-trigger span.icon {
+      font-size:16px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="header">
+      <div class="header-left">
+        <div class="header-title">
+          <span class="icon">🐳</span>
+          <h1>케이스 대시보드</h1>
+        </div>
+      </div>
+      <button class="header-help-btn" id="open-info-btn" type="button">
+        <span class="icon">❔</span>
+        <span>이 대시보드는 이렇게 도와드려요</span>
+      </button>
+    </div>
+
+    <div class="alarm-banner" id="alarm-banner">
+      <span class="alarm-dot"></span>
+      <span id="alarm-text">팬딩 SOP 알람이 없습니다.</span>
+      <!-- 텍스트 변경: 표시 지우기 → 완료 -->
+      <button class="btn-ghost" id="alarm-clear" style="padding:2px 8px;font-size:10px;">완료</button>
+    </div>
+
+    <!-- 오늘의 모험 기록 -->
+    <div class="card top-stats-card">
+      <div class="bottom-stats-title-row">
+        <div class="bottom-stats-title">
+          <span class="icon">📊</span>
+          <span>오늘의 모험 기록</span>
+        </div>
+      </div>
+      <div class="bottom-stats-subtitle">
+        <span>오늘 처리한 케이스를 저장할 때마다, SPD · Pending · Hand-off · TP 지표가 자동으로 계산돼요.</span>
+        <span class="badge">미니 앰배서더 통계판</span>
+      </div>
+      <div class="bottom-stats-grid">
+        <!-- SPD -->
+        <div class="bottom-stat-card main-spd" id="spd-card">
+          <div class="bottom-stat-label">
+            <span>SPD</span>
+          </div>
+          <div class="stat-progress">
+            <div class="stat-progress-inner" id="spd-progress"></div>
+          </div>
+          <div class="bottom-stat-value-row">
+            <div class="bottom-stat-value" id="spd-value">0</div>
+            <div class="bottom-stat-unit">건</div>
+          </div>
+          <div class="bottom-stat-sub">
+            오늘 목표
+            <input id="spd-target-input" class="target-input" type="number" min="1" value="15">
+            건 기준
+            <span id="spd-comment-chip" class="stat-chip">
+              <span>🔧</span><span>워밍업 중</span>
+            </span>
+          </div>
+        </div>
+
+        <!-- Pending -->
+        <div class="bottom-stat-card pending-card">
+          <div class="bottom-stat-label">
+            <span>Pending</span>
+          </div>
+          <div class="stat-progress">
+            <div class="stat-progress-inner" id="pending-progress"></div>
+          </div>
+          <div class="bottom-stat-value-row">
+            <div class="bottom-stat-value" id="pending-rate-value">0%</div>
+          </div>
+          <div class="bottom-stat-sub">
+            팬딩 / 인입 · 목표
+            <input id="pending-target-input" class="target-input" type="number" min="0" max="100" value="15">
+            %
+            <span id="pending-chip" class="stat-chip">
+              <span>🍵</span><span>안정 확인중</span>
+            </span>
+          </div>
+        </div>
+
+        <!-- Hand-off -->
+        <div class="bottom-stat-card handoff-card">
+          <div class="bottom-stat-label">
+            <span>Hand-off</span>
+          </div>
+          <div class="stat-progress">
+            <div class="stat-progress-inner" id="handoff-progress"></div>
+          </div>
+          <div class="bottom-stat-value-row">
+            <div class="bottom-stat-value" id="handoff-rate-value">0%</div>
+          </div>
+          <div class="bottom-stat-sub">
+            핸드오프 / 인입 · 목표
+            <input id="handoff-target-input" class="target-input" type="number" min="0" max="100" value="10">
+            %
+            <span id="handoff-chip" class="stat-chip">
+              <span>📦</span><span>무난한 흐름</span>
+            </span>
+          </div>
+        </div>
+
+        <!-- TP -->
+        <div class="bottom-stat-card tp-card">
+          <div class="bottom-stat-label">
+            <span>TP</span>
+          </div>
+          <div class="stat-progress">
+            <div class="stat-progress-inner" id="tp-progress"></div>
+          </div>
+          <div class="bottom-stat-value-row">
+            <div class="bottom-stat-value" id="tp-rate-value">0%</div>
+          </div>
+          <div class="bottom-stat-sub">
+            (솔브-이관-타앰배배정) / 인입 · 목표
+            <input id="tp-target-input" class="target-input" type="number" min="0" max="100" value="85">
+            %
+            <span id="tp-chip" class="stat-chip">
+              <span>🌱</span><span>성장 중</span>
+            </span>
+          </div>
+        </div>
+
+        <!-- Reopen -->
+        <div class="bottom-stat-card reopen-card">
+          <div class="bottom-stat-label">
+            <span>Reopen (%)</span>
+          </div>
+          <div class="bottom-stat-value-row">
+            <input
+              id="reopen-manual-input"
+              class="text-input"
+              type="number"
+              min="0"
+              max="100"
+              step="0.1"
+              placeholder="예: 3.5"
+              style="width:100%;padding:4px 6px;font-size:11px;"
+            />
+          </div>
+          <div class="bottom-stat-sub">
+            아트리움 첫화면에서 수동 입력 해주세요.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 케이스 입력 -->
+    <div class="card">
+      <div class="card-header">
+        <h2><span class="icon">📂</span>케이스 입력</h2>
+        <div style="display:flex; gap:6px; align-items:center;">
+          <button class="btn-ghost" id="new-case-btn">
+            + 새 케이스 시작
+          </button>
+          <span class="chip" id="case-mode-chip">● NEW 모드</span>
+          <div class="alarm-toggle-pill off" id="alarm-toggle-pill" style="margin-left:4px;">
+            <span class="icon" id="alarm-toggle-icon">🔕</span>
+            <span id="alarm-toggle-text">SOP 알림 끄기</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-grid">
+        <div class="form-group">
+          <label><span class="dot"></span>케이스 번호</label>
+          <input class="text-input" type="text" placeholder="예: 123456789" />
+        </div>
+
+        <div class="form-group">
+          <label><span class="dot"></span>CR</label>
+          <input
+            class="text-input"
+            type="text"
+            placeholder="온라인상의 숙소 설명이 실제 숙소와 다름"
+          />
+        </div>
+
+        <!-- 첫터치: 날짜 + 시간 -->
+        <div class="form-group">
+          <label><span class="dot"></span>첫터치</label>
+          <div class="date-time-row">
+            <div class="date-pill" id="firstTouch-date-pill">
+              <span class="icon">📅</span>
+              <span id="firstTouch-date-label">오늘</span>
+            </div>
+            <input type="date" id="firstTouch-date" class="date-input" />
+          </div>
+          <div class="time-chip" data-time-target="firstTouch">
+            <span>✨</span>
+            <span class="time" id="time-firstTouch-display">--:--</span>
+            <span class="badge">시간 선택</span>
+          </div>
+        </div>
+
+        <!-- 마지막 터치: 날짜 + 시간 -->
+        <div class="form-group">
+          <label><span class="dot"></span>마지막 터치</label>
+          <div class="date-time-row">
+            <div class="date-pill" id="lastTouch-date-pill">
+              <span class="icon">📅</span>
+              <span id="lastTouch-date-label">오늘</span>
+            </div>
+            <input type="date" id="lastTouch-date" class="date-input" />
+          </div>
+          <div class="time-chip" data-time-target="lastTouch">
+            <span>💫</span>
+            <span class="time" id="time-lastTouch-display">--:--</span>
+            <span class="badge">시간 선택</span>
+          </div>
+        </div>
+
+        <!-- 팬딩 SOP -->
+        <div class="form-group">
+          <label><span class="dot"></span>이 시간까지는 추가 엑션을 해주세요!</label>
+          <input class="text-input" id="pending-sop" type="text" placeholder="마지막 터치 + 2시간" readonly />
+        </div>
+
+        <!-- 케이스 언어 상태 -->
+        <div class="form-group">
+          <label><span class="dot"></span>케이스 언어상태</label>
+          <select class="select-input" id="case-lang-select">
+            <option>K</option>
+            <option>KF</option>
+            <option>FF</option>
+            <option>F</option>
+            <option>KK</option>
+            <option>KFF</option>
+            <option>KKF</option>
+          </select>
+          <small style="font-size:10px;color:#6b7280;">K: 한국인 / F: 해외언어</small>
+        </div>
+
+        <!-- 현재 케이스 상태 -->
+        <div class="form-group">
+          <label><span class="dot"></span>현재 케이스 상태</label>
+          <select class="select-input" id="case-status-select">
+            <option>솔브</option>
+            <option>이관</option>
+            <option>타앰배배정</option>
+            <option>팬딩</option>
+            <option>상담 진행 중</option>
+            <option>중복솔브</option>
+            <option>핸드오프</option>
+            <option>리오픈</option>
+          </select>
+        </div>
+
+        <!-- 차후 예정 상태 -->
+        <div class="form-group">
+          <label><span class="dot"></span>차후 예정 상태</label>
+          <select class="select-input" id="case-future-status">
+            <option value="">선택하지 않음</option>
+            <option>오늘 안에 솔브 예정</option>
+            <option>내일 솔브 목표</option>
+            <option>추가 자료 요청 후 팬딩 예상</option>
+            <option>핸드오프 가능성 있음</option>
+            <option>이관 가능성 있음</option>
+          </select>
+          <small style="font-size:10px;color:#6b7280;">앞으로 이 케이스의 흐름을 가볍게 예측해두는 메모용 필드입니다.</small>
+        </div>
+
+        <!-- 예약 상태 -->
+        <div class="form-group">
+          <label><span class="dot"></span>예약 상태</label>
+          <div class="toggle-row">
+            <div class="toggle on" id="reservation-toggle"></div>
+            <span class="toggle-label-text" id="reservation-label">Active</span>
+          </div>
+        </div>
+
+        <!-- 참고 문서 아이콘 버튼 (도움말 + WF 통합) -->
+        <div class="form-group">
+          <label><span class="dot"></span>참고 문서</label>
+          <button type="button" id="open-reference-modal" class="btn-ghost" style="display:inline-flex;align-items:center;gap:6px;font-size:11px;">
+            <span class="icon">📚</span>
+            <span>참고 문서 관리</span>
+          </button>
+          <small style="font-size:10px;color:#6b7280;">도움말 / WF 링크를 한 곳에서 관리해요.</small>
+        </div>
+
+        <!-- 메모 -->
+        <div class="form-group row-span-2">
+          <label><span class="dot"></span>메모</label>
+          <textarea rows="4" placeholder="케이스 기록을 자유롭게 남겨주세요."></textarea>
+        </div>
+      </div>
+
+      <div class="emotion-trigger-row">
+        <button class="emotion-main-trigger" id="open-emotion-btn">
+          <span class="icon">💖</span>
+          <span><strong>유저 케이스 감정 기록</strong></span>
+        </button>
+      </div>
+
+      <div style="margin-top:16px; display:flex; gap:8px; justify-content:flex-end;">
+        <button class="btn" id="save-case-btn">케이스 저장</button>
+        <button class="btn-ghost" id="reset-case-btn">
+          현재 케이스 초기화
+        </button>
+      </div>
+    </div>
+
+    <!-- 저장된 케이스 -->
+    <div class="card saved-cases-card">
+      <div class="card-header">
+        <h2><span class="icon">🗂️</span>저장된 케이스</h2>
+        <div style="display:flex; gap:6px; align-items:center;">
+          <button class="btn-secondary" id="load-cases-btn">새로 불러오기</button>
+        </div>
+      </div>
+      <div style="display:flex; justify-content:space-between; align-items:center; font-size:11px; margin-bottom:6px;">
+        <span style="color:#4b5563;">저장된 케이스 목록</span>
+        <button class="btn-icon danger" id="delete-all-btn">전체 삭제</button>
+      </div>
+
+      <div class="saved-list-horizontal" id="saved-list-horizontal">
+      </div>
+    </div>
+
+  </div>
+
+  <!-- 유저 감정 상태 모달 -->
+  <div class="emotion-modal-backdrop" id="emotion-modal-backdrop">
+    <div class="emotion-modal">
+      <div class="emotion-modal-header">
+        <h2><span>💖</span>오늘의 감정 온도 기록</h2>
+        <button class="emotion-modal-close" id="emotion-modal-close">✖</button>
+      </div>
+      <div class="emotion-modal-body">
+        <div class="emotion-bar-row">
+          <span class="emotion-bar-label">전체 분위기 (클릭으로 위치 이동)</span>
+          <div class="emotion-bar-track" id="emotion-track">
+            <div class="emotion-bar-thumb" id="emotion-thumb">😊</div>
+          </div>
+          <span class="emotion-bar-label" id="emotion-label">꽤 괜찮음</span>
+        </div>
+        <small style="font-size:11px;color:#6b7280; display:block; margin-bottom:6px;">
+          전체 케이스 분위기를 먼저 선택한 뒤, 아래에서 호스트 / 공동호스트 / 게스트 / 동행인별 감정 스티커를 골라주세요.
+        </small>
+
+        <div class="emotion-roles">
+          <div class="emotion-role-card" data-role="host">
+            <div class="emotion-role-title">
+              <span>호스트</span><span>🏠</span>
+            </div>
+            <div class="emotion-sticker-row">
+              <div class="emotion-sticker selected"><span class="emo">😡</span><span>강하게 항의하는 상태</span></div>
+              <div class="emotion-sticker"><span class="emo">😕</span><span>서비스에 꽤 불만족</span></div>
+              <div class="emotion-sticker"><span class="emo">😐</span><span>담백하지만 살짝 예민</span></div>
+              <div class="emotion-sticker"><span class="emo">🙂</span><span>큰 문제 없이 협조적</span></div>
+              <div class="emotion-sticker"><span class="emo">😄</span><span>응대에 매우 만족</span></div>
+              <div class="emotion-sticker"><span class="emo">❓</span><span>감정을 파악하기 어려움</span></div>
+            </div>
+          </div>
+
+          <div class="emotion-role-card" data-role="cohost">
+            <div class="emotion-role-title">
+              <span>공동호스트</span><span>👥</span>
+            </div>
+            <div class="emotion-sticker-row">
+              <div class="emotion-sticker"><span class="emo">😡</span><span>업무 진행에 강하게 반발</span></div>
+              <div class="emotion-sticker"><span class="emo">😕</span><span>요청에 계속 불만 표출</span></div>
+              <div class="emotion-sticker selected"><span class="emo">😐</span><span>필요한 말만 주고받는 상태</span></div>
+              <div class="emotion-sticker"><span class="emo">🙂</span><span>협조적이고 조율이 잘 됨</span></div>
+              <div class="emotion-sticker"><span class="emo">😄</span><span>소통에 매우 만족</span></div>
+              <div class="emotion-sticker"><span class="emo">❓</span><span>태도가 애매해서 판단 어려움</span></div>
+            </div>
+          </div>
+
+          <div class="emotion-role-card" data-role="guest">
+            <div class="emotion-role-title">
+              <span>게스트</span><span>🧳</span>
+            </div>
+            <div class="emotion-sticker-row">
+              <div class="emotion-sticker"><span class="emo">😡</span><span>체험 전반에 큰 분노</span></div>
+              <div class="emotion-sticker selected"><span class="emo">😕</span><span>여러 부분이 마음에 들지 않음</span></div>
+              <div class="emotion-sticker"><span class="emo">😐</span><span>조심스럽게 불편을 표현</span></div>
+              <div class="emotion-sticker"><span class="emo">🙂</span><span>대부분 이해하고 수긍</span></div>
+              <div class="emotion-sticker"><span class="emo">😄</span><span>응대와 보상에 매우 만족</span></div>
+              <div class="emotion-sticker"><span class="emo">❓</span><span>감정이 잘 드러나지 않음</span></div>
+            </div>
+          </div>
+
+          <div class="emotion-role-card" data-role="companion">
+            <div class="emotion-role-title">
+              <span>동행인</span><span>🧍‍♂️</span>
+            </div>
+            <div class="emotion-sticker-row">
+              <div class="emotion-sticker"><span class="emo">😡</span><span>분위기를 더 날카롭게 만듦</span></div>
+              <div class="emotion-sticker"><span class="emo">😕</span><span>옆에서 불편함을 계속 드러냄</span></div>
+              <div class="emotion-sticker selected"><span class="emo">😐</span><span>크게 개입하지 않고 관망</span></div>
+              <div class="emotion-sticker"><span class="emo">🙂</span><span>상황을 부드럽게 중재</span></div>
+              <div class="emotion-sticker"><span class="emo">😄</span><span>긍정적으로 흐름을 도와줌</span></div>
+              <div class="emotion-sticker"><span class="emo">❓</span><span>역할과 감정이 명확하지 않음</span></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- 시간 선택 모달 -->
+  <div class="time-modal-backdrop" id="time-modal-backdrop">
+    <div class="time-modal">
+      <div class="time-modal-header">
+        <span>⏰ 시간 선택</span>
+        <button class="modal-close" id="time-modal-close">✖</button>
+      </div>
+      <div class="time-wheel-row">
+        <select class="time-select" id="hour-select"></select>
+        <span class="time-dots">:</span>
+        <select class="time-select" id="minute-select"></select>
+      </div>
+      <div class="time-modal-footer">
+        <span id="time-preview">--:--</span>
+        <div>
+          <button class="btn-ghost" id="time-now">지금</button>
+          <button class="btn-primary" id="time-apply">적용</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 상단 설명 모달 -->
+  <div class="info-modal-backdrop" id="info-modal-backdrop">
+    <div class="info-modal">
+      <div class="info-modal-header">
+        <div class="info-modal-title">
+          <span class="icon">🌈</span>
+          <span>이 대시보드는 이렇게 도와드려요</span>
+        </div>
+        <button class="info-modal-close" id="info-modal-close">✖</button>
+      </div>
+      <div class="info-modal-body">
+        <div class="info-section">
+          <div class="info-section-title"><span>1. 오늘의 모험을 한 번에 정리</span></div>
+          <p style="margin:0 0 4px;">
+            이 대시보드는 <span class="info-highlight">앰배서더의 하루 케이스 흐름</span>을 한 화면에 모아 보여주는 작은 관제실이에요.
+          </p>
+          <p style="margin:0;">
+            케이스를 저장할 때마다 상단의 통계와 하단 리스트가 자동으로 업데이트되어, “오늘 나는 어떻게 대응했는지”를 빠르게 확인할 수 있어요.
+          </p>
+        </div>
+
+        <div class="info-section">
+          <div class="info-section-title"><span>2. 오늘의 통계 (SPD · Pending · Hand-off · TP 계산식)</span></div>
+          <ul class="info-list">
+            <li><span class="info-highlight">SPD</span> : 솔브한 케이스 갯수</li>
+            <li><span class="info-highlight">Pending</span> : 팬딩한 케이스 갯수 / 인입 케이스 수</li>
+            <li><span class="info-highlight">Hand-off</span> : 핸드오프한 갯수 / 인입 케이스 수</li>
+            <li><span class="info-highlight">TP</span> : 솔브한 케이스 - (이관된 케이스 + 남한테 리어사인 된 케이스) / 인입 케이스</li>
+          </ul>
+        </div>
+
+        <div class="info-section">
+          <div class="info-section-title"><span>3. 케이스 입력 & 저장</span></div>
+          <p style="margin:0 0 4px;">
+            상단의 입력 칸에 <span class="info-highlight">Case ID, CR, 시간, 상태, 메모</span>를 적고 “케이스 저장” 버튼을 누르면, 오늘의 기록에 한 줄이 추가돼요.
+          </p>
+          <p style="margin:0;">
+            입력된 내용은 브라우저 <span class="info-highlight">localStorage</span>에 저장되어, 같은 브라우저에서는 새로고침 후에도 유지돼요.
+          </p>
+        </div>
+
+        <div class="info-section">
+          <div class="info-section-title"><span>4. 유저 케이스 감정 기록</span></div>
+          <p style="margin:0 0 4px;">
+            호스트 / 공동호스트 / 게스트 / 동행인의 감정을 간단히 남겨 둘 수 있어요.
+          </p>
+          <p style="margin:0;">
+            이를 통해 케이스 핸들에 참고할 수 있는 <span class="info-highlight">분위기 메모</span>로 활용할 수 있습니다.
+          </p>
+        </div>
+
+        <div class="info-section">
+          <div class="info-section-title"><span>5. SOP 알림</span></div>
+          <p style="margin:0 0 4px;">
+            Last touch와 Pending SOP를 입력하면, 시간이 지났을 때 상단에 작은 <span class="info-highlight">SOP 알림 배너</span>가 떠서 “어떤 케이스를 다시 봐야 하는지” 알려줘요.
+          </p>
+        </div>
+
+        <div class="info-section">
+          <div class="info-section-title"><span>6. 이 도구는 이렇게 사용해 주세요</span></div>
+          <p style="margin:0 0 4px;">
+            이 대시보드는 공식 리포트가 아니라, <span class="info-highlight">앰배서더 본인을 위한 미니 워크스페이스</span>에 가까워요.
+          </p>
+          <p style="margin:0;">
+            규칙보다는 “오늘의 모험을 부드럽게 정리해 주는 도구”라고 생각하고, 편한 방식으로 가볍게 써 주세요.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 참고 문서 모달 (도움말 + WF) -->
+  <div class="info-modal-backdrop" id="reference-modal-backdrop" style="display:none;">
+    <div class="info-modal" style="max-width:480px;">
+      <div class="info-modal-header">
+        <div class="info-modal-title">
+          <span class="icon">📚</span>
+          <span>참고 문서</span>
+        </div>
+        <button class="info-modal-close" id="reference-modal-close" type="button">✖</button>
+      </div>
+      <div class="info-modal-body">
+        <div class="info-section">
+          <div class="info-section-title">
+            <span>도움말 링크</span>
+          </div>
+          <input id="ref-help-link-input" class="text-input" type="url"
+                 placeholder="https://airbnb.com/help/articles...">
+        </div>
+        <div class="info-section">
+          <div class="info-section-title">
+            <span>WF 링크</span>
+          </div>
+          <input id="ref-wf-link-input" class="text-input" type="url"
+                 placeholder="https://workflows...">
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:6px;margin-top:8px;">
+          <button type="button" class="btn-ghost" id="reference-modal-cancel">닫기</button>
+          <button type="button" class="btn" id="reference-modal-save">
+            <span>저장</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 토스트 -->
+  <div class="toast" id="toast">케이스 이야기가 조용히 모아졌어요.</div>
+
+  <script>
+    const STORAGE_KEY = 'cases_v1';
+
+    function formatDateKey(d = new Date()) {
+      const y = d.getFullYear();
+      const m = (d.getMonth() + 1).toString().padStart(2,'0');
+      const day = d.getDate().toString().padStart(2,'0');
+      return `${y}-${m}-${day}`;
+    }
+
+    // 시간 모달
+    const timeBackdrop = document.getElementById('time-modal-backdrop');
+    const timeClose = document.getElementById('time-modal-close');
+    const hourSelect = document.getElementById('hour-select');
+    const minuteSelect = document.getElementById('minute-select');
+    const timePreview = document.getElementById('time-preview');
+    const timeNowBtn = document.getElementById('time-now');
+    const timeApplyBtn = document.getElementById('time-apply');
+
+    for (let h = 0; h < 24; h++) {
+      const opt = document.createElement('option');
+      opt.value = String(h).padStart(2, '0');
+      opt.textContent = String(h).padStart(2, '0');
+      hourSelect.appendChild(opt);
+    }
+    for (let m = 0; m < 60; m++) {
+      const opt = document.createElement('option');
+      opt.value = String(m).padStart(2, '0');
+      opt.textContent = String(m).padStart(2, '0');
+      minuteSelect.appendChild(opt);
+    }
+
+    function updateTimePreview() {
+      timePreview.textContent = hourSelect.value + ":" + minuteSelect.value;
+    }
+    hourSelect.addEventListener('change', updateTimePreview);
+    minuteSelect.addEventListener('change', updateTimePreview);
+
+    timeClose.addEventListener('click', () => {
+      timeBackdrop.style.display = 'none';
+    });
+    timeBackdrop.addEventListener('click', (e) => {
+      if (e.target === timeBackdrop) timeBackdrop.style.display = 'none';
+    });
+
+    timeNowBtn.addEventListener('click', () => {
+      const now = new Date();
+      hourSelect.value = String(now.getHours()).padStart(2, '0');
+      minuteSelect.value = String(now.getMinutes()).padStart(2, '0');
+      updateTimePreview();
+    });
+
+    let currentTimeTarget = null;
+    const timeChips = document.querySelectorAll('.time-chip');
+    const timeDisplays = {
+      firstTouch: document.getElementById('time-firstTouch-display'),
+      lastTouch: document.getElementById('time-lastTouch-display'),
+    };
+    const pendingSopInput = document.getElementById('pending-sop');
+
+    timeChips.forEach(chip => {
+      chip.addEventListener('click', () => {
+        currentTimeTarget = chip.getAttribute('data-time-target');
+        const displayEl = timeDisplays[currentTimeTarget];
+        const val = displayEl.textContent;
+        if (val && val.includes(':') && val !== '--:--') {
+          const [h, m] = val.split(':');
+          hourSelect.value = h;
+          minuteSelect.value = m;
+        } else {
+          timeNowBtn.click();
+        }
+        updateTimePreview();
+        timeBackdrop.style.display = 'flex';
+      });
+    });
+
+    function applyTimeToTarget() {
+      if (!currentTimeTarget) return;
+      const t = hourSelect.value + ":" + minuteSelect.value;
+      const displayEl = timeDisplays[currentTimeTarget];
+      if (displayEl) displayEl.textContent = t;
+
+      if (currentTimeTarget === 'lastTouch') {
+        const [h, m] = t.split(':').map(Number);
+        const date = new Date();
+        date.setHours(h, m, 0, 0);
+        date.setHours(date.getHours() + 2);
+        const hh = String(date.getHours()).padStart(2, '0');
+        const mm = String(date.getMinutes()).padStart(2, '0');
+        pendingSopInput.value = hh + ":" + mm;
+      }
+
+      timeBackdrop.style.display = 'none';
+    }
+
+    timeApplyBtn.addEventListener('click', applyTimeToTarget);
+
+    // 날짜 pill 기본값 오늘로
+    const firstTouchDate = document.getElementById('firstTouch-date');
+    const lastTouchDate = document.getElementById('lastTouch-date');
+    const firstTouchDateLabel = document.getElementById('firstTouch-date-label');
+    const lastTouchDateLabel = document.getElementById('lastTouch-date-label');
+    const todayKey = formatDateKey(new Date());
+    if (firstTouchDate) firstTouchDate.value = todayKey;
+    if (lastTouchDate) lastTouchDate.value = todayKey;
+    firstTouchDateLabel.textContent = '오늘';
+    lastTouchDateLabel.textContent = '오늘';
+
+    document.getElementById('firstTouch-date-pill').addEventListener('click', () => {
+      firstTouchDate.showPicker && firstTouchDate.showPicker();
+    });
+    document.getElementById('lastTouch-date-pill').addEventListener('click', () => {
+      lastTouchDate.showPicker && lastTouchDate.showPicker();
+    });
+
+    firstTouchDate.addEventListener('change', () => {
+      firstTouchDateLabel.textContent = firstTouchDate.value === todayKey ? '오늘' : firstTouchDate.value;
+    });
+    lastTouchDate.addEventListener('change', () => {
+      lastTouchDateLabel.textContent = lastTouchDate.value === todayKey ? '오늘' : lastTouchDate.value;
+    });
+
+    // 예약 토글
+    const reservationToggle = document.getElementById('reservation-toggle');
+    const reservationLabel = document.getElementById('reservation-label');
+    function updateReservationLabel() {
+      reservationLabel.textContent = reservationToggle.classList.contains('on') ? 'Active' : 'Inactive';
+    }
+    reservationToggle.addEventListener('click', () => {
+      reservationToggle.classList.toggle('on');
+      updateReservationLabel();
+    });
+    updateReservationLabel();
+
+    // 감정 모달
+    const emotionBackdrop = document.getElementById('emotion-modal-backdrop');
+    const openEmotionBtn = document.getElementById('open-emotion-btn');
+    const emotionCloseBtn = document.getElementById('emotion-modal-close');
+    const emotionThumb = document.getElementById('emotion-thumb');
+    const emotionTrack = document.getElementById('emotion-track');
+    const emotionLabel = document.getElementById('emotion-label');
+    const moodStages = [
+      { emoji: "😡", label: "매우 화남", pos: 0 },
+      { emoji: "😕", label: "조금 불만", pos: 20 },
+      { emoji: "😐", label: "보통", pos: 40 },
+      { emoji: "🙂", label: "만족", pos: 65 },
+      { emoji: "😄", label: "매우 기쁨", pos: 90 },
+    ];
+    let moodIndex = 3;
+
+    function applyMood(stageIndex) {
+      const stage = moodStages[stageIndex];
+      emotionThumb.textContent = stage.emoji;
+      emotionThumb.style.left = stage.pos + "%";
+      emotionThumb.style.transform = "translateX(-50%)";
+      emotionLabel.textContent = stage.label;
+      moodIndex = stageIndex;
+    }
+
+    openEmotionBtn.addEventListener('click', () => {
+      emotionBackdrop.style.display = 'flex';
+    });
+    emotionCloseBtn.addEventListener('click', () => {
+      emotionBackdrop.style.display = 'none';
+    });
+    emotionBackdrop.addEventListener('click', (e) => {
+      if (e.target === emotionBackdrop) emotionBackdrop.style.display = 'none';
+    });
+
+    emotionThumb.addEventListener('click', () => {
+      const next = (moodIndex + 1) % moodStages.length;
+      applyMood(next);
+    });
+
+    emotionTrack.addEventListener('click', (e) => {
+      const rect = emotionTrack.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const ratio = x / rect.width * 100;
+      let nearestIndex = 0;
+      let nearestDist = Infinity;
+      moodStages.forEach((stage, idx) => {
+        const dist = Math.abs(stage.pos - ratio);
+        if (dist < nearestDist) {
+          nearestDist = dist;
+          nearestIndex = idx;
+        }
+      });
+      applyMood(nearestIndex);
+    });
+
+    applyMood(moodIndex);
+
+    const roleEmotionSelected = {
+      host: { emoji: '😡', label: '강하게 항의하는 상태' },
+      cohost: { emoji: '😐', label: '필요한 말만 주고받는 상태' },
+      guest: { emoji: '😕', label: '여러 부분이 마음에 들지 않음' },
+      companion: { emoji: '😐', label: '크게 개입하지 않고 관망' },
+    };
+
+    document.querySelectorAll('.emotion-role-card').forEach(card => {
+      const role = card.getAttribute('data-role');
+      const stickers = card.querySelectorAll('.emotion-sticker');
+      stickers.forEach(sticker => {
+        sticker.addEventListener('click', () => {
+          stickers.forEach(s => s.classList.remove('selected'));
+          sticker.classList.add('selected');
+          const emoSpan = sticker.querySelector('.emo');
+          const txtSpan = sticker.querySelector('span:not(.emo)');
+          roleEmotionSelected[role] = {
+            emoji: emoSpan ? emoSpan.textContent : '',
+            label: txtSpan ? txtSpan.textContent : ''
+          };
+        });
+      });
+    });
+
+    // 저장 관련
+    const savedHorizontal = document.getElementById('saved-list-horizontal');
+    const saveCaseBtn = document.getElementById('save-case-btn');
+    const resetCaseBtn = document.getElementById('reset-case-btn');
+    const loadCasesBtn = document.getElementById('load-cases-btn');
+    const newCaseBtn = document.getElementById('new-case-btn');
+    const deleteAllBtn = document.getElementById('delete-all-btn');
+    const toastEl = document.getElementById('toast');
+    const caseModeChip = document.getElementById('case-mode-chip');
+
+    const inputCaseId = document.querySelector('.form-group input.text-input[placeholder="예: 123456789"]');
+    const inputCr = document.querySelector('.form-group input.text-input[placeholder="온라인상의 숙소 설명이 실제 숙소와 다름"]');
+    const selectLang = document.getElementById('case-lang-select');
+    const selectStatus = document.getElementById('case-status-select');
+    const selectFutureStatus = document.getElementById('case-future-status');
+    const memoTextarea = document.querySelector('textarea');
+
+    const spdValueEl = document.getElementById('spd-value');
+    const pendingRateEl = document.getElementById('pending-rate-value');
+    const handoffRateEl = document.getElementById('handoff-rate-value');
+    const tpRateEl = document.getElementById('tp-rate-value');
+    const reopenManualInput = document.getElementById('reopen-manual-input');
+
+    const spdTargetInput = document.getElementById('spd-target-input');
+    const pendingTargetInput = document.getElementById('pending-target-input');
+    const handoffTargetInput = document.getElementById('handoff-target-input');
+    const tpTargetInput = document.getElementById('tp-target-input');
+
+    const alarmBanner = document.getElementById('alarm-banner');
+    const alarmText = document.getElementById('alarm-text');
+    const alarmClear = document.getElementById('alarm-clear');
+
+    const spdCard = document.getElementById('spd-card');
+    const spdProgress = document.getElementById('spd-progress');
+    const pendingProgress = document.getElementById('pending-progress');
+    const handoffProgress = document.getElementById('handoff-progress');
+    const tpProgress = document.getElementById('tp-progress');
+    const spdCommentChip = document.getElementById('spd-comment-chip');
+    const pendingChip = document.getElementById('pending-chip');
+    const handoffChip = document.getElementById('handoff-chip');
+    const tpChip = document.getElementById('tp-chip');
+
+    const alarmTogglePill = document.getElementById('alarm-toggle-pill');
+    const alarmToggleIcon = document.getElementById('alarm-toggle-icon');
+    const alarmToggleText = document.getElementById('alarm-toggle-text');
+    let alarmEnabled = false;
+
+    alarmTogglePill.addEventListener('click', () => {
+      alarmEnabled = !alarmEnabled;
+      if (alarmEnabled) {
+        alarmTogglePill.classList.remove('off');
+        alarmToggleIcon.textContent = '🔔';
+        alarmToggleText.textContent = 'SOP 알림 켜짐';
+      } else {
+        alarmTogglePill.classList.add('off');
+        alarmToggleIcon.textContent = '🔕';
+        alarmToggleText.textContent = 'SOP 알림 끄기';
+        alarmBanner.style.display = 'none';
+      }
+    });
+
+    let storedCases = [];
+    let selectedCaseIndex = null;
+    let notifiedCaseIds = new Set();
+
+    function showToast(msg) {
+      if (!toastEl) return;
+      toastEl.textContent = msg || '케이스 이야기가 조용히 모아졌어요.';
+      toastEl.style.display = 'block';
+      setTimeout(() => { toastEl.style.display = 'none'; }, 2500);
+    }
+
+    function updateModeUI() {
+      caseModeChip.textContent = selectedCaseIndex === null ? "● NEW 모드" : "✎ EDIT 모드";
+    }
+
+    // 참고 문서용 상태
+    let currentHelpLink = '';
+    let currentWfLink = '';
+
+    function resetForm() {
+      if (inputCaseId) inputCaseId.value = '';
+      if (inputCr) inputCr.value = '';
+      if (selectLang) selectLang.selectedIndex = 0;
+      if (selectStatus) selectStatus.selectedIndex = 0;
+      if (selectFutureStatus) selectFutureStatus.value = '';
+      if (reservationToggle) {
+        reservationToggle.classList.add('on');
+        updateReservationLabel();
+      }
+      if (memoTextarea) memoTextarea.value = '';
+      if (timeDisplays.firstTouch) timeDisplays.firstTouch.textContent = '--:--';
+      if (timeDisplays.lastTouch) timeDisplays.lastTouch.textContent = '--:--';
+      if (pendingSopInput) pendingSopInput.value = '';
+      reopenManualInput.value = '';
+      if (firstTouchDate) firstTouchDate.value = todayKey;
+      if (lastTouchDate) lastTouchDate.value = todayKey;
+      firstTouchDateLabel.textContent = '오늘';
+      lastTouchDateLabel.textContent = '오늘';
+      currentHelpLink = '';
+      currentWfLink = '';
+      applyMood(3);
+
+      document.querySelectorAll('.emotion-role-card').forEach(card => {
+        const role = card.getAttribute('data-role');
+        const stickers = card.querySelectorAll('.emotion-sticker');
+        stickers.forEach(s => s.classList.remove('selected'));
+        let defaultIndex = 0;
+        if (role === 'host') defaultIndex = 0;
+        if (role === 'cohost') defaultIndex = 2;
+        if (role === 'guest') defaultIndex = 1;
+        if (role === 'companion') defaultIndex = 2;
+        const target = stickers[defaultIndex];
+        if (target) {
+          target.classList.add('selected');
+          const emoSpan = target.querySelector('.emo');
+          const txtSpan = target.querySelector('span:not(.emo)');
+          roleEmotionSelected[role] = {
+            emoji: emoSpan ? emoSpan.textContent : '',
+            label: txtSpan ? txtSpan.textContent : ''
+          };
+        }
+      });
+    }
+
+    const STATUS_SOLVE = '솔브';
+    const STATUS_TRANSFER = '이관';
+    const STATUS_OTHER_ASSIGN = '타앰배배정';
+    const STATUS_PENDING = '팬딩';
+    const STATUS_HANDOFF = '핸드오프';
+
+    // 오늘(lastTouchDate == 오늘) 케이스만 통계에 포함
+    function calculateStats(cases) {
+      const today = formatDateKey(new Date());
+      const todayCases = cases.filter(c => (c.lastTouchDate || today) === today);
+      const total = todayCases.length;
+      if (total === 0) {
+        return { spd: 0, pendingRate: 0, handoffRate: 0, tpRate: 0 };
+      }
+
+      let solveCnt = 0;
+      let pendingCnt = 0;
+      let handoffCnt = 0;
+      let transferCnt = 0;
+      let otherAssignCnt = 0;
+
+      todayCases.forEach(c => {
+        const st = c.status;
+        if (st === STATUS_SOLVE) solveCnt++;
+        if (st === STATUS_PENDING) pendingCnt++;
+        if (st === STATUS_HANDOFF) handoffCnt++;
+        if (st === STATUS_TRANSFER) transferCnt++;
+        if (st === STATUS_OTHER_ASSIGN) otherAssignCnt++;
+      });
+
+      const tpNumeratorRaw = solveCnt - (transferCnt + otherAssignCnt);
+      const tpNumerator = Math.max(tpNumeratorRaw, 0);
+
+      const toPercent = (num, den) => den === 0 ? 0 : Math.round((num / den) * 1000) / 10;
+
+      return {
+        spd: solveCnt,
+        pendingRate: toPercent(pendingCnt, total),
+        handoffRate: toPercent(handoffCnt, total),
+        tpRate: toPercent(tpNumerator, total)
+      };
+    }
+
+    function updateStatChip(chipEl, isGood, goodText, warnText, goodEmoji, warnEmoji) {
+      if (!chipEl) return;
+      chipEl.classList.remove('good', 'warning');
+      const spans = chipEl.querySelectorAll('span');
+      if (isGood) {
+        chipEl.classList.add('good');
+        if (spans[0]) spans[0].textContent = goodEmoji;
+        if (spans[1]) spans[1].textContent = goodText;
+      } else {
+        chipEl.classList.add('warning');
+        if (spans[0]) spans[0].textContent = warnEmoji;
+        if (spans[1]) spans[1].textContent = warnText;
+      }
+    }
+
+    function updateBottomStats() {
+      const s = calculateStats(storedCases);
+
+      const SPD_TARGET = Number(spdTargetInput?.value || 15);
+      const PENDING_TARGET = Number(pendingTargetInput?.value || 15);
+      const HANDOFF_TARGET = Number(handoffTargetInput?.value || 10);
+      const TP_TARGET = Number(tpTargetInput?.value || 85);
+
+      spdValueEl.textContent = String(s.spd);
+      pendingRateEl.textContent = s.pendingRate + '%';
+      handoffRateEl.textContent = s.handoffRate + '%';
+      tpRateEl.textContent = s.tpRate + '%';
+
+      if (SPD_TARGET > 0) {
+        const spdPercent = Math.min(100, Math.round((s.spd / SPD_TARGET) * 100));
+        spdProgress.style.width = spdPercent + '%';
+
+        spdCard.classList.remove('completed');
+        if (spdPercent >= 100) spdCard.classList.add('completed');
+
+        if (spdPercent < 50) {
+          updateStatChip(spdCommentChip, false, "워밍업 중", "워밍업 중", "🔧", "🔧");
+        } else if (spdPercent < 100) {
+          updateStatChip(spdCommentChip, true, "거의 다 왔어요", "거의 다 왔어요", "🏃", "🏃");
+        } else {
+          updateStatChip(spdCommentChip, true, "오늘의 히어로!", "오늘의 히어로!", "🐳", "🐳");
+        }
+      }
+
+      if (PENDING_TARGET >= 0) {
+        const pendingPercentOfTarget = Math.max(0, Math.min(100, Math.round((s.pendingRate / PENDING_TARGET) * 100)));
+        pendingProgress.style.width = pendingPercentOfTarget + '%';
+        const isGood = s.pendingRate <= PENDING_TARGET;
+        updateStatChip(pendingChip, isGood, "안정적이에요", "주의 필요!", "🍵", "⚠️");
+      }
+
+      if (HANDOFF_TARGET >= 0) {
+        const handoffPercentOfTarget = Math.max(0, Math.min(100, Math.round((s.handoffRate / HANDOFF_TARGET) * 100)));
+        handoffProgress.style.width = handoffPercentOfTarget + '%';
+        const isGood = s.handoffRate <= HANDOFF_TARGET;
+        updateStatChip(handoffChip, isGood, "무난한 흐름", "전달이 많아요", "📦", "📢");
+      }
+
+      if (TP_TARGET >= 0) {
+        const tpPercentOfTarget = Math.max(0, Math.min(120, Math.round((s.tpRate / TP_TARGET) * 100)));
+        const tpWidth = Math.min(100, tpPercentOfTarget);
+        tpProgress.style.width = tpWidth + '%';
+        const isGood = s.tpRate >= TP_TARGET;
+        updateStatChip(tpChip, isGood, "오늘의 히어로", "조금 더 힘내기", "🏆", "🌱");
+      }
+    }
+
+    function loadCasesFromStorage() {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) {
+        storedCases = [];
+        return;
+      }
+      try {
+        storedCases = JSON.parse(raw);
+      } catch {
+        storedCases = [];
+      }
+    }
+
+    function saveCasesToStorage() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(storedCases));
+    }
+
+    function getCurrentCaseFromForm() {
+      const caseIdVal = inputCaseId?.value?.trim() || '';
+      const crVal = inputCr?.value?.trim() || '';
+      const langVal = selectLang?.value || '';
+      const statusVal = selectStatus?.value || '';
+      const futureStatusVal = selectFutureStatus?.value || '';
+      const reservationVal = reservationToggle?.classList.contains('on') ? 'Active' : 'Inactive';
+      const memoVal = memoTextarea?.value || '';
+      const moodVal = emotionLabel?.textContent + ' ' + (emotionThumb.textContent || '');
+      const helpLinkVal = currentHelpLink || '';
+      const wfLinkVal = currentWfLink || '';
+
+      const now = new Date();
+      const savedAt = `${now.getHours().toString().padStart(2,'0')}:${now.getMinutes().toString().padStart(2,'0')}`;
+
+      let sopDeadline = null;
+      if (pendingSopInput && pendingSopInput.value && pendingSopInput.value.includes(':')) {
+        const [hh, mm] = pendingSopInput.value.split(':').map(Number);
+        const d = new Date();
+        d.setHours(hh, mm, 0, 0);
+        d.setHours(d.getHours() + 2);
+        sopDeadline = d.getTime();
+      }
+
+      return {
+        caseId: caseIdVal ? `#${caseIdVal}` : '#미기입',
+        cr: crVal || 'CR-미기입',
+        langStatus: langVal || 'K',
+        status: statusVal || '솔브',
+        futureStatus: futureStatusVal || '',
+        reservationStatus: reservationVal,
+        note: memoVal,
+        mood: moodVal,
+        savedAt,
+        pendingSopDisplay: pendingSopInput.value || '',
+        sopDeadlineAt: sopDeadline,
+        firstTouchDate: firstTouchDate.value || todayKey,
+        lastTouchDate: lastTouchDate.value || todayKey,
+        helpLink: helpLinkVal,
+        wfLink: wfLinkVal,
+        roleEmotions: {
+          host: roleEmotionSelected.host,
+          cohost: roleEmotionSelected.cohost,
+          guest: roleEmotionSelected.guest,
+          companion: roleEmotionSelected.companion
+        }
+      };
+    }
+
+    function renderSavedHorizontal() {
+      if (!savedHorizontal) return;
+      savedHorizontal.innerHTML = '';
+
+      if (storedCases.length === 0) {
+        const empty = document.createElement('div');
+        empty.style.fontSize = '11px';
+        empty.style.color = '#6b7280';
+        empty.textContent = '저장된 케이스가 없습니다. 위에서 입력 후 [케이스 저장]을 눌러주세요.';
+        savedHorizontal.appendChild(empty);
+        selectedCaseIndex = null;
+        updateModeUI();
+        return;
+      }
+
+      const now = Date.now();
+
+      storedCases.forEach((c, idx) => {
+        const card = document.createElement('div');
+        card.className = 'saved-item-wide';
+        card.setAttribute('data-id', String(idx));
+
+        if (c.sopDeadlineAt && now > c.sopDeadlineAt && (c.status === '팬딩' || c.status === '상담 진행 중')) {
+          card.classList.add('overdue');
+        }
+
+        const mainRow = document.createElement('div');
+        mainRow.className = 'saved-item-main';
+
+        const left = document.createElement('div');
+        const title = document.createElement('div');
+        title.className = 'saved-item-title';
+        const casePill = document.createElement('span');
+        casePill.className = 'case-pill';
+        casePill.textContent = c.caseId || '#미기입';
+        title.appendChild(casePill);
+        const crSpan = document.createElement('span');
+        crSpan.textContent = c.cr || 'CR-미기입';
+        title.appendChild(crSpan);
+
+        const meta = document.createElement('div');
+        meta.className = 'saved-item-meta';
+        const sopInfo = c.pendingSopDisplay ? ` · SOP ${c.pendingSopDisplay}` : '';
+        meta.textContent = `${c.langStatus} · ${c.status} · ${c.reservationStatus || 'Active'}${sopInfo}`;
+
+        left.appendChild(title);
+        left.appendChild(meta);
+
+        const tags = document.createElement('div');
+        tags.className = 'saved-item-tags';
+
+        const tag1 = document.createElement('span');
+        tag1.className = 'saved-item-tag';
+        tag1.textContent = c.savedAt || '방금 저장';
+
+        const tag2 = document.createElement('span');
+        tag2.className = 'saved-item-tag';
+        tag2.textContent = c.mood || '';
+
+        const tag3 = document.createElement('span');
+        tag3.className = 'saved-item-tag';
+        if (c.roleEmotions) {
+          const parts = [];
+          if (c.roleEmotions.host) parts.push(`호스트${c.roleEmotions.host.emoji}`);
+          if (c.roleEmotions.cohost) parts.push(`공호${c.roleEmotions.cohost.emoji}`);
+          if (c.roleEmotions.guest) parts.push(`게스트${c.roleEmotions.guest.emoji}`);
+          if (c.roleEmotions.companion) parts.push(`동행인${c.roleEmotions.companion.emoji}`);
+          tag3.textContent = parts.join(' ');
+        } else {
+          tag3.textContent = '';
+        }
+
+        const tag4 = document.createElement('span');
+        tag4.className = 'saved-item-tag';
+        if (c.futureStatus) tag4.textContent = `예정: ${c.futureStatus}`;
+
+        const tag5 = document.createElement('span');
+        tag5.className = 'saved-item-tag';
+        if (c.helpLink) tag5.textContent = '도움말 링크 있음';
+        const tag6 = document.createElement('span');
+        tag6.className = 'saved-item-tag';
+        if (c.wfLink) tag6.textContent = 'WF 링크 있음';
+
+        tags.appendChild(tag1);
+        tags.appendChild(tag2);
+        if (tag3.textContent) tags.appendChild(tag3);
+        if (tag4.textContent) tags.appendChild(tag4);
+        if (tag5.textContent) tags.appendChild(tag5);
+        if (tag6.textContent) tags.appendChild(tag6);
+
+        const memoPreview = document.createElement('div');
+        memoPreview.className = 'saved-item-memo';
+        memoPreview.textContent = c.note ? c.note : '';
+
+        const actions = document.createElement('div');
+        actions.className = 'saved-item-actions';
+
+        const editBtn = document.createElement('button');
+        editBtn.className = 'btn-icon';
+        editBtn.textContent = '편집';
+
+        const deleteBtn = document.createElement('button');
+        deleteBtn.className = 'btn-icon danger';
+        deleteBtn.textContent = '삭제';
+
+        actions.appendChild(editBtn);
+        actions.appendChild(deleteBtn);
+
+        mainRow.appendChild(left);
+
+        card.appendChild(mainRow);
+        card.appendChild(tags);
+        if (c.note) card.appendChild(memoPreview);
+        card.appendChild(actions);
+
+        savedHorizontal.appendChild(card);
+
+        card.addEventListener('click', () => {
+          const data = storedCases[idx];
+          if (!data) return;
+          selectedCaseIndex = idx;
+          updateModeUI();
+
+          if (inputCaseId) inputCaseId.value = data.caseId.replace('#', '');
+          if (inputCr) inputCr.value = data.cr;
+          if (selectLang) selectLang.value = data.langStatus;
+          if (selectStatus && data.status) selectStatus.value = data.status;
+          if (selectFutureStatus) selectFutureStatus.value = data.futureStatus || '';
+          if (reservationToggle) {
+            if (data.reservationStatus === 'Inactive') {
+              reservationToggle.classList.remove('on');
+            } else {
+              reservationToggle.classList.add('on');
+            }
+            updateReservationLabel();
+          }
+          if (memoTextarea) memoTextarea.value = data.note || '';
+          if (pendingSopInput) pendingSopInput.value = data.pendingSopDisplay || '';
+          if (firstTouchDate) firstTouchDate.value = data.firstTouchDate || todayKey;
+          if (lastTouchDate) lastTouchDate.value = data.lastTouchDate || todayKey;
+          firstTouchDateLabel.textContent = firstTouchDate.value === todayKey ? '오늘' : firstTouchDate.value;
+          lastTouchDateLabel.textContent = lastTouchDate.value === todayKey ? '오늘' : lastTouchDate.value;
+
+          currentHelpLink = data.helpLink || '';
+          currentWfLink = data.wfLink || '';
+
+          updateBottomStats();
+        });
+
+        editBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          selectedCaseIndex = idx;
+          updateModeUI();
+          showToast('이 케이스를 편집 중이에요.');
+        });
+
+        deleteBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          if (!confirm('이 케이스를 삭제할까요?')) return;
+          storedCases.splice(idx, 1);
+          saveCasesToStorage();
+          selectedCaseIndex = null;
+          renderSavedHorizontal();
+          updateBottomStats();
+          showToast('케이스 하나가 살포시 정리되었어요.');
+        });
+      });
+    }
+
+    // SOP 알람 완료 상태 저장
+    const ALARM_DONE_KEY = 'sopAlarmDone';
+    let alarmDoneSet = new Set();
+    let currentOverdueKeys = [];
+
+    function loadAlarmDone() {
+      try {
+        const raw = localStorage.getItem(ALARM_DONE_KEY);
+        if (raw) {
+          const arr = JSON.parse(raw);
+          alarmDoneSet = new Set(arr);
+        }
+      } catch (e) {
+        alarmDoneSet = new Set();
+      }
+    }
+
+    function saveAlarmDone() {
+      localStorage.setItem(ALARM_DONE_KEY, JSON.stringify([...alarmDoneSet]));
+    }
+
+    function checkSopOverdue() {
+      if (!alarmEnabled) return;
+      const now = Date.now();
+      let overdueList = [];
+
+      storedCases.forEach((c) => {
+        if (!c.sopDeadlineAt) return;
+        if (!(c.status === '팬딩' || c.status === '상담 진행 중')) return;
+        if (now <= c.sopDeadlineAt) return;
+        const key = (c.caseId || '') + '|' + (c.pendingSopDisplay || '');
+        if (alarmDoneSet.has(key)) return;
+        overdueList.push({ key, case: c });
+      });
+
+      if (overdueList.length === 0) {
+        alarmBanner.style.display = 'none';
+        currentOverdueKeys = [];
+        return;
+      }
+
+      currentOverdueKeys = overdueList.map(o => o.key);
+
+      const msgList = overdueList.map(o => `${o.case.caseId}(${o.case.cr})`).join(' · ');
+      alarmText.textContent = `SOP + 2시간 경과 케이스: ${msgList}`;
+      alarmBanner.style.display = 'flex';
+
+      overdueList.forEach(o => {
+        if (notifiedCaseIds.has(o.key)) return;
+        notifiedCaseIds.add(o.key);
+
+        const msg = `${o.case.caseId} / ${o.case.cr} 의 SOP + 2시간이 경과했어요.`;
+        showToast(msg);
+
+        if ("Notification" in window) {
+          if (Notification.permission === "granted") {
+            new Notification("팬딩 SOP 초과 알림", { body: msg });
+          } else if (Notification.permission !== "denied") {
+            Notification.requestPermission().then((perm) => {
+              if (perm === "granted") {
+                new Notification("팬딩 SOP 초과 알림", { body: msg });
+              }
+            });
+          }
+        }
+      });
+
+      renderSavedHorizontal();
+    }
+
+    // "완료" 버튼: 현재 경과 케이스들을 완료 처리하여 이후 알람 제외
+    alarmClear.addEventListener('click', () => {
+      currentOverdueKeys.forEach(k => alarmDoneSet.add(k));
+      saveAlarmDone();
+      alarmBanner.style.display = 'none';
+    });
+
+    // 참고 문서 모달 제어
+    const openReferenceBtn = document.getElementById('open-reference-modal');
+    const referenceBackdrop = document.getElementById('reference-modal-backdrop');
+    const referenceCloseBtn = document.getElementById('reference-modal-close');
+    const referenceCancelBtn = document.getElementById('reference-modal-cancel');
+    const referenceSaveBtn = document.getElementById('reference-modal-save');
+    const refHelpInput = document.getElementById('ref-help-link-input');
+    const refWfInput = document.getElementById('ref-wf-link-input');
+
+    function openReferenceModal() {
+      refHelpInput.value = currentHelpLink || '';
+      refWfInput.value = currentWfLink || '';
+      referenceBackdrop.style.display = 'flex';
+    }
+
+    function closeReferenceModal() {
+      referenceBackdrop.style.display = 'none';
+    }
+
+    if (openReferenceBtn) {
+      openReferenceBtn.addEventListener('click', openReferenceModal);
+    }
+
+    [referenceCloseBtn, referenceCancelBtn].forEach(btn => {
+      if (btn) {
+        btn.addEventListener('click', closeReferenceModal);
+      }
+    });
+
+    if (referenceBackdrop) {
+      referenceBackdrop.addEventListener('click', (e) => {
+        if (e.target === referenceBackdrop) closeReferenceModal();
+      });
+    }
+
+    if (referenceSaveBtn) {
+      referenceSaveBtn.addEventListener('click', () => {
+        currentHelpLink = refHelpInput.value.trim();
+        currentWfLink = refWfInput.value.trim();
+        closeReferenceModal();
+      });
+    }
+
+    // 초기화 및 이벤트 연결
+    loadCasesFromStorage();
+    loadAlarmDone();
+    renderSavedHorizontal();
+    updateBottomStats();
+    updateModeUI();
+    setInterval(checkSopOverdue, 60 * 1000);
+    checkSopOverdue();
+
+    if (saveCaseBtn) {
+      saveCaseBtn.addEventListener('click', () => {
+        const c = getCurrentCaseFromForm();
+        if (selectedCaseIndex !== null && storedCases[selectedCaseIndex]) {
+          storedCases[selectedCaseIndex] = c;
+        } else {
+          storedCases.unshift(c);
+          selectedCaseIndex = 0;
+        }
+        saveCasesToStorage();
+        renderSavedHorizontal();
+        updateBottomStats();
+        checkSopOverdue();
+        showToast();
+      });
+    }
+
+    if (resetCaseBtn) {
+      resetCaseBtn.addEventListener('click', () => {
+        resetForm();
+      });
+    }
+
+    if (loadCasesBtn) {
+      loadCasesBtn.addEventListener('click', () => {
+        loadCasesFromStorage();
+        renderSavedHorizontal();
+        updateBottomStats();
+        checkSopOverdue();
+        alert('내부 저장소에서 케이스 목록을 다시 불러왔습니다.');
+      });
+    }
+
+    if (newCaseBtn) {
+      newCaseBtn.addEventListener('click', () => {
+        selectedCaseIndex = null;
+        resetForm();
+        updateModeUI();
+      });
+    }
+
+    if (deleteAllBtn) {
+      deleteAllBtn.addEventListener('click', () => {
+        if (!confirm('저장된 케이스를 모두 삭제할까요?')) return;
+        storedCases = [];
+        saveCasesToStorage();
+        renderSavedHorizontal();
+        updateBottomStats();
+        alarmBanner.style.display = 'none';
+        showToast('오늘의 케이스들이 한 번에 비워졌어요.');
+      });
+    }
+
+    spdTargetInput.addEventListener('input', updateBottomStats);
+    pendingTargetInput.addEventListener('input', updateBottomStats);
+    handoffTargetInput.addEventListener('input', updateBottomStats);
+    tpTargetInput.addEventListener('input', updateBottomStats);
+    reopenManualInput.addEventListener('input', updateBottomStats);
+
+    // 상단 설명 모달
+    const openInfoBtn = document.getElementById('open-info-btn');
+    const infoBackdrop = document.getElementById('info-modal-backdrop');
+    const infoCloseBtn = document.getElementById('info-modal-close');
+
+    openInfoBtn.addEventListener('click', () => {
+      infoBackdrop.style.display = 'flex';
+    });
+    infoCloseBtn.addEventListener('click', () => {
+      infoBackdrop.style.display = 'none';
+    });
+    infoBackdrop.addEventListener('click', (e) => {
+      if (e.target === infoBackdrop) infoBackdrop.style.display = 'none';
+    });
+  </script>
+</body>
+</html>
